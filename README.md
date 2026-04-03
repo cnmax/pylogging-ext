@@ -1,13 +1,13 @@
 # pylogging-ext
 
-[![PyPI](https://img.shields.io/pypi/v/pylogging-ext.svg)](https://pypi.python.org/pypi/pylogging-ext)
-![PyPI - Python Version](https://img.shields.io/pypi/pyversions/pylogging-ext)
-![PyPI - License](https://img.shields.io/pypi/l/pylogging-ext)
-![GitHub last commit](https://img.shields.io/github/last-commit/cnmaxqi/pylogging-ext)
+[![PyPI](https://img.shields.io/pypi/v/pylogging-ext?style=flat-square)](https://pypi.org/project/pylogging-ext/)
+![Python](https://img.shields.io/badge/python-3+-blue?style=flat-square)
+[![License](https://img.shields.io/pypi/l/pylogging-ext?style=flat-square)](LICENSE)
+![GitHub last commit](https://img.shields.io/github/last-commit/cnmax/pylogging-ext?style=flat-square)
 
 一个支持 异步、批量、重试、多通道通知 的 logging 扩展库。
 
-> 不只是 logging handler，更是通知基础设施
+> 不只是 logging handler
 
 ## 安装
 
