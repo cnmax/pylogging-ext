@@ -3,3 +3,7 @@ include README.md
 include MANIFEST.in
 
 include requirements.txt
+
+exclude tests/*
+recursive-exclude tests *
+prune tests
