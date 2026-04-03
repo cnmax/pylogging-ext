@@ -60,7 +60,7 @@ logger.error('发生错误了')
 ## 腾讯云 CLS
 ### Class: TencentCloudCLSHandler
 
-```pycon
+```python
 from pylogging_ext import TencentCloudCLSHandler
 
 handler = TencentCloudCLSHandler(
@@ -70,6 +70,7 @@ handler = TencentCloudCLSHandler(
     topic_id='your-topic-id',
 )
 ```
+
 ### 参数
 - `endpoint` CLS接入地址
 - `secret_id` 腾讯云密钥
@@ -79,7 +80,7 @@ handler = TencentCloudCLSHandler(
 ## 微信机器人
 ### Class: WeChatHandler
 
-```pycon
+```python
 from pylogging_ext import WeChatHandler
 
 handler = WeChatHandler(
@@ -93,7 +94,7 @@ handler = WeChatHandler(
 ## Telegram
 ### Class: TelegramHandler
 
-```pycon
+```python
 from pylogging_ext import TelegramHandler
 
 handler = TelegramHandler(
@@ -105,15 +106,36 @@ handler = TelegramHandler(
     }
 )
 ```
+
 ### 参数
 - `token` Telegram Bot Token
 - `chat_id` 聊天 ID
 - `proxies` 代理配置（可选）
 - `ssl_verify` SSL校验 (默认 True)
 
-## 支持的通知渠道
+## 钉钉机器人
+### Class: DingTalkHandler
+
+```python
+from pylogging_ext import DingTalkHandler
+
+handler = DingTalkHandler(
+    access_token='your-access-token',
+    secret='your-secret',
+    at_mobiles=['18600000000'],
+)
+```
+
+### 参数
+- `access_token` Webhook URL 中的 access_token
+- `secret` 签名密钥（开启加签时必填）
+- `at_mobiles` 被@人的手机号（可选）
+- `is_at_all` @所有人是 True，否则为 False (默认 False)
+
+## 支持的处理器
 - 腾讯云 CLS
 - 企业微信
 - Telegram
+- 钉钉
 
 持续扩展中...

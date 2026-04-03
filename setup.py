@@ -5,7 +5,7 @@ with open('README.md', 'r', encoding='utf-8') as fh:
 
 setup(
     name='pylogging-ext',
-    version='0.1.0',
+    version='0.2.0',
     author='chao',
     author_email='mr.qchao@gmail.com',
     description='一个支持 异步、批量、重试、多通道通知 的 logging 扩展库。',
