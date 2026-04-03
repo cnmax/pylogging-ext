@@ -1,0 +1,19 @@
+*.py[co]
+
+*.log
+*.pyc
+*.pyd
+*.spec
+
+# Packages
+venv
+dist
+build
+tests
+*egg-info
+__pycache__
+
+.venv
+.idea
+.DS_Store
+Thumbs.db

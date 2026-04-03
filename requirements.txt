@@ -1,0 +1,2 @@
+requests
+tencentcloud-cls-sdk-python
