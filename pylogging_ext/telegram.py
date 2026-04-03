@@ -63,7 +63,10 @@ class TelegramHandler(BaseHandler):
         message = _escape_html(log.get('message'))
 
         # 标题
-        content = f'<b>{level}: {message}</b>\n\n'
+        content = (
+            f'<b>{level}</b>'
+            f'\n{message}'
+        )
 
         # 优先展示异常
         if log.get('exc_info'):
@@ -81,7 +84,6 @@ class TelegramHandler(BaseHandler):
 
         # 附加信息
         content += (
-            f'\n '
             f'\n <i>Thread: {log["thread"]}</i>'
             f'\n <i>Location: {log["location"]}</i>'
         )

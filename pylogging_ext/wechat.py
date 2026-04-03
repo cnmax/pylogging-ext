@@ -50,7 +50,10 @@ class WeChatHandler(BaseHandler):
         message = _safe_text(log.get('message'))
 
         # 标题
-        content = f'**{level}: {message}**\n\n'
+        content = (
+            f'# {level}\n'
+            f'{message}\n'
+        )
 
         # 优先展示异常
         if log.get('exc_info'):
