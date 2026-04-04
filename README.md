@@ -27,6 +27,8 @@ pip install pylogging-ext
 
 ## 使用
 
+### 代码方式
+
 ```python
 import logging
 from pylogging_ext import TelegramHandler
@@ -40,6 +42,92 @@ handler = TelegramHandler(
 )
 
 logger.addHandler(handler)
+
+logger.error('发生错误了')
+```
+
+### dictConfig
+
+```python
+import logging
+from logging.config import dictConfig
+
+LOGGING_CONFIG = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'standard': {
+            'format': '%(asctime)s [%(levelname)s] %(name)s: %(message)s',
+            'datefmt': '%Y-%m-%d %H:%M:%S'
+        },
+    },
+    'handlers': {
+        'console': {
+            'level': 'INFO',
+            'class': 'logging.StreamHandler',
+            'formatter': 'standard'
+        },
+        'telegram': {
+            'level': 'WARNING',
+            'class': 'pylogging_ext.TelegramHandler',
+            'token': 'your-bot-token',
+            'chat_id': 'your-chat-id',
+            'formatter': 'standard'
+        },
+    },
+    'root': {
+        'handlers': ['console', 'telegram'],
+        'level': 'INFO'
+    }
+}
+
+dictConfig(LOGGING_CONFIG)
+logger = logging.getLogger('root')
+
+logger.error('发生错误了')
+```
+
+### fileConfig
+
+定义 logging.conf
+
+```ini
+[loggers]
+keys=root
+
+[handlers]
+keys=consoleHandler,telegramHandler
+
+[formatters]
+keys=standardFormatter
+
+[logger_root]
+level=INFO
+handlers=consoleHandler,telegramHandler
+
+[handler_consoleHandler]
+class=logging.StreamHandler
+level=INFO
+formatter=standardFormatter
+args=(sys.stdout,)
+
+[handler_telegramHandler]
+class=pylogging_ext.TelegramHandler
+level=WARNING
+formatter=standardFormatter
+args=('your-bot-token', 'your-chat-id')
+
+[formatter_standardFormatter]
+format=%(asctime)s [%(levelname)s] %(name)s: %(message)s
+datefmt=%Y-%m-%d %H:%M:%S
+```
+
+```python
+import logging
+from logging.config import fileConfig
+
+fileConfig('logging.conf')
+logger = logging.getLogger('root')
 
 logger.error('发生错误了')
 ```
