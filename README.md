@@ -14,10 +14,16 @@
 ```bash
 pip install pylogging-ext
 ```
-可选（支持 socks 代理）：
-```bash
-pip install pylogging-ext[socks]
-```
+
+## 可选依赖
+- cls：腾讯云 CLS 支持  
+    ```bash
+    pip install pylogging-ext[cls] 
+    ```
+- socks：SOCKS 代理支持  
+    ```bash
+    pip install pylogging-ext[socks]
+    ```
 
 ## 使用
 
