@@ -132,10 +132,29 @@ handler = DingTalkHandler(
 - `at_mobiles` 被@人的手机号（可选）
 - `is_at_all` @所有人是 True，否则为 False (默认 False)
 
+## 飞书机器人
+### Class: FeiShuHandler
+
+```python
+from pylogging_ext import FeiShuHandler
+
+handler = FeiShuHandler(
+    webhook='https://open.feishu.cn/open-apis/bot/v2/hook/xxx',
+    secret='your-secret',
+    at_users=['ou_18eac8********17ad4f02e8bbbb']
+)
+```
+
+### 参数
+- `webhook` 飞书机器人地址
+- `secret` 签名密钥（开启加签时必填）
+- `at_users` 用户的 Open ID 或 User ID，@ 所有人时，填 all（可选）
+
 ## 支持的处理器
 - 腾讯云 CLS
 - 企业微信
 - Telegram
 - 钉钉
+- 飞书
 
 持续扩展中...
